@@ -6,19 +6,43 @@ import {Counter} from "../src/Counter.sol";
 
 contract CounterTest is Test {
     Counter public counter;
+    uint256 private constant NUMBER_SLOT = 0;
+
+    function _readNumber() internal view returns (uint256) {
+        bytes32 raw = vm.load(address(counter), bytes32(NUMBER_SLOT));
+        return uint256(raw);
+    }
 
     function setUp() public {
         counter = new Counter();
-        counter.setNumber(0);
     }
 
     function test_Increment() public {
         counter.increment();
-        assertEq(counter.number(), 1);
+        uint256 number = _readNumber();
+
+        assertEq(number, 1);
     }
 
-    function testFuzz_SetNumber(uint256 x) public {
-        counter.setNumber(x);
-        assertEq(counter.number(), x);
+    function test_Decrement() public {
+        counter.increment();
+        counter.decrement();
+        uint256 number = _readNumber();
+
+        assertEq(number, 0);
+    }
+
+    function test_DecrementAtZeroReverts() public {
+        vm.expectRevert(bytes("Number must be > 0"));
+        counter.decrement();
+        uint256 number = _readNumber();
+
+        assertEq(number, 0);
+    }
+
+    function test_InitialCounterIsZero() public view {
+        uint256 number = _readNumber();
+
+        assertEq(number, 0);
     }
 }
