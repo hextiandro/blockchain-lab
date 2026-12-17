@@ -1,66 +1,18 @@
-## Foundry
+# blockchain-lab
 
-**Foundry is a blazing fast, portable and modular toolkit for Ethereum application development written in Rust.**
+My hands-on Solidity learning lab, built with [Foundry](https://getfoundry.sh/). Every contract and test here is written by hand while studying how the EVM works: storage, gas, data locations and testing.
 
-Foundry consists of:
+## Contracts
 
-- **Forge**: Ethereum testing framework (like Truffle, Hardhat and DappTools).
-- **Cast**: Swiss army knife for interacting with EVM smart contracts, sending transactions and getting chain data.
-- **Anvil**: Local Ethereum node, akin to Ganache, Hardhat Network.
-- **Chisel**: Fast, utilitarian, and verbose solidity REPL.
+| Contract | What I practiced |
+|---|---|
+| `Counter` | `private` state is not secret: tests read the variable directly from its storage slot with `vm.load`. |
+| `Layout` / `Layout2` | Storage layout: how state variables are assigned to slots and packed, verified with `forge inspect`. |
+| `MiniBank` | ETH deposits with a `mapping`, a custom error, an indexed event, and tests for balances, reverts, events and the invariant *contract balance == sum of deposits*. |
 
-## Documentation
-
-https://book.getfoundry.sh/
-
-## Usage
-
-### Build
+## Run the tests
 
 ```shell
-$ forge build
-```
-
-### Test
-
-```shell
-$ forge test
-```
-
-### Format
-
-```shell
-$ forge fmt
-```
-
-### Gas Snapshots
-
-```shell
-$ forge snapshot
-```
-
-### Anvil
-
-```shell
-$ anvil
-```
-
-### Deploy
-
-```shell
-$ forge script script/Counter.s.sol:CounterScript --rpc-url <your_rpc_url> --private-key <your_private_key>
-```
-
-### Cast
-
-```shell
-$ cast <subcommand>
-```
-
-### Help
-
-```shell
-$ forge --help
-$ anvil --help
-$ cast --help
+git submodule update --init --recursive
+forge test
 ```
