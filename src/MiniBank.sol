@@ -8,7 +8,7 @@ contract MiniBank {
     event Withdrawn(address indexed account, uint256 amount);
 
     error InvalidValue();
-    error InsufficientBalance(uint256 request, uint256 available);
+    error InsufficientBalance(uint256 requested, uint256 available);
     error FailedPayment();
 
     function _requireNonZeroAmount() private {
