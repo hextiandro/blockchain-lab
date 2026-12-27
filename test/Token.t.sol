@@ -52,9 +52,7 @@ contract SafeTokenTest is Test {
 
     function test_TransferMoreThanBalanceReverts() public {
         vm.expectRevert(
-            abi.encodeWithSelector(
-                SafeToken.InsufficientBalance.selector, AMOUNT_TO_TRANSFER, PLAYER_TOKEN
-            )
+            abi.encodeWithSelector(SafeToken.InsufficientBalance.selector, AMOUNT_TO_TRANSFER, PLAYER_TOKEN)
         );
         vm.prank(player);
         safeToken.transfer(receiver, AMOUNT_TO_TRANSFER);
